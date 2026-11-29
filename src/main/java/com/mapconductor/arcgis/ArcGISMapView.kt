@@ -279,7 +279,6 @@ fun ArcGISMapView(
                 // 回転後に復元した）デザインが Streets に化ける。
                 mapController.mapDesignType = state.mapDesignType
                 mapController.setMapDesignTypeChangeListener(state::onMapDesignTypeChange)
-                cameraRestriction?.let { mapController.setCameraRestriction(it) }
                 state.setController(mapController)
                 if (state.mapDesignType.getValue() !=
                     createdDesign.value
@@ -364,6 +363,7 @@ fun ArcGISMapView(
         },
         style = style,
         onStyleDiagnostics = onStyleDiagnostics,
+        cameraRestriction = cameraRestriction,
         content = content,
     )
 }
