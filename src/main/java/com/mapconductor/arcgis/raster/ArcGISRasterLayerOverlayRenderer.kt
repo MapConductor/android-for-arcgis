@@ -13,9 +13,9 @@ import com.mapconductor.arcgis.ArcGISGeoViewHolder
 import com.mapconductor.arcgis.ArcGISMapViewHolder
 import com.mapconductor.arcgis.ArcGISOverlayStacking
 import com.mapconductor.arcgis.WebMercatorTileLevels
+import com.mapconductor.core.circle.CIRCLE_TILE_LAYER_ID
 import com.mapconductor.core.controller.OverlayKind
 import com.mapconductor.core.polygon.POLYGON_TILE_LAYER_ID
-import com.mapconductor.core.circle.CIRCLE_TILE_LAYER_ID
 import com.mapconductor.core.polyline.POLYLINE_TILE_LAYER_ID
 import com.mapconductor.core.projection.WEB_MERCATOR_MAX_EXTENT_METERS
 import com.mapconductor.core.raster.RasterHeaderRuleSet
@@ -91,7 +91,7 @@ class ArcGISRasterLayerOverlayRenderer(
     private val ancestors = AncestorGate()
 
     /** How long a replaced layer stays under its replacement. */
-    private val HANDOVER_MS = 1200L
+    private val handoverMs = 1200L
 
     /** The tile server route each local layer was built from, for its gate. */
     private val localRoutes = java.util.IdentityHashMap<Layer, String>()
@@ -227,7 +227,7 @@ class ArcGISRasterLayerOverlayRenderer(
 
     /**
      * Builds this entity's layer again, in place: the new one goes directly
-     * above the old, which stays for [HANDOVER_MS] and is then removed.
+     * above the old, which stays for [handoverMs] and is then removed.
      * Replacing by remove-then-add left the map bare until the new tiles
      * landed -- a flicker on every rebuild.
      */
@@ -255,7 +255,7 @@ class ArcGISRasterLayerOverlayRenderer(
         }
         val old = entity.layer
         coroutine.launch {
-            kotlinx.coroutines.delay(HANDOVER_MS)
+            kotlinx.coroutines.delay(handoverMs)
             operationalLayers.remove(old)
             forgetGate(old)
         }

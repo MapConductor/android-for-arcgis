@@ -36,7 +36,8 @@ internal object WebMercatorTileLevels {
     fun resolution(
         level: Int,
         tileSize: Int,
-    ): Double = AbstractZoomAltitudeConverter.WEB_MERCATOR_INITIAL_MPP_256 / 2.0.pow(unifiedZoomForLevel(level, tileSize))
+    ): Double =
+        AbstractZoomAltitudeConverter.WEB_MERCATOR_INITIAL_MPP_256 / 2.0.pow(unifiedZoomForLevel(level, tileSize))
 
     /**
      * 縮尺の分母。2D の MapView はこの梯子を見て level を選ぶので、解像度と同じ比率で
