@@ -1,8 +1,5 @@
 package com.mapconductor.arcgis
 
-import com.mapconductor.core.circle.CIRCLE_TILE_LAYER_ID
-import com.mapconductor.core.circle.CircleTiler
-import com.mapconductor.core.circle.circleTileRasterLayerState
 import com.arcgismaps.LoadStatus
 import com.arcgismaps.mapping.view.GraphicsOverlay
 import com.mapconductor.arcgis.circle.ArcGISCircleOverlayController
@@ -13,16 +10,19 @@ import com.mapconductor.arcgis.marker.ArcGISMarkerRenderer
 import com.mapconductor.arcgis.polygon.ArcGISPolygonOverlayController
 import com.mapconductor.arcgis.polyline.ArcGISPolylineOverlayController
 import com.mapconductor.arcgis.raster.ArcGISRasterLayerController
+import com.mapconductor.core.circle.CIRCLE_TILE_LAYER_ID
+import com.mapconductor.core.circle.CircleTiler
 import com.mapconductor.core.circle.OnCircleEventHandler
+import com.mapconductor.core.circle.circleTileRasterLayerState
 import com.mapconductor.core.controller.BaseMapViewController
 import com.mapconductor.core.features.GeoPointInterface
 import com.mapconductor.core.features.GeoRectBounds
 import com.mapconductor.core.groundimage.GroundImageState
 import com.mapconductor.core.groundimage.OnGroundImageEventHandler
 import com.mapconductor.core.map.MapCameraPosition
+import com.mapconductor.core.map.MapGesture
 import com.mapconductor.core.map.MapPaddings
 import com.mapconductor.core.map.MapPaddingsInterface
-import com.mapconductor.core.map.MapGesture
 import com.mapconductor.core.map.MapUISettings
 import com.mapconductor.core.map.MapUISettingsDiagnostics
 import com.mapconductor.core.marker.MarkerAnimationOverlayHost
@@ -86,8 +86,9 @@ class ArcGISMapViewController(
      * this controller -- with every overlay -- reachable from it. Cancelled in
      * [destroy]; mainCoroutine itself is not, since overlay teardown may still
      * post to it.
+     *
+     * Declared before init {}, which calls setupListeners().
      */
-    // Declared before init {}, which calls setupListeners().
     private val listenerJobs = mutableListOf<Job>()
 
     init {

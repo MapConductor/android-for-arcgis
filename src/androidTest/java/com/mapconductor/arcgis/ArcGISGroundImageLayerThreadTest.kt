@@ -11,17 +11,17 @@ import com.mapconductor.core.features.GeoRectBounds
 import com.mapconductor.core.groundimage.GroundImageEntity
 import com.mapconductor.core.groundimage.GroundImageState
 import com.mapconductor.core.tileserver.TileServerRegistry
-import android.graphics.Bitmap
-import android.graphics.drawable.BitmapDrawable
-import android.os.Looper
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.Collections
+import android.graphics.Bitmap
+import android.graphics.drawable.BitmapDrawable
+import android.os.Looper
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
 
 /**
  * GroundImage は operational layer の並びをメインスレッドで足し外しすること。
