@@ -28,8 +28,8 @@ android {
     compileSdk = project.property("compileSdk").toString().toInt()
 
     defaultConfig {
-        // ArcGIS Maps SDK for Kotlin 300.x requires minSdk 28.
-        minSdk = maxOf(28, project.property("minSdk").toString().toInt())
+        // ArcGIS Maps SDK for Kotlin 300.x requires minSdk 29 (300.2.0 以降).
+        minSdk = maxOf(29, project.property("minSdk").toString().toInt())
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
