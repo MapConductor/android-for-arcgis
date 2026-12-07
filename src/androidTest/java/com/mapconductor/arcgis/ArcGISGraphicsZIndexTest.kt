@@ -20,12 +20,12 @@ import com.mapconductor.core.polygon.PolygonEntity
 import com.mapconductor.core.polygon.PolygonState
 import com.mapconductor.core.polyline.PolylineEntity
 import com.mapconductor.core.polyline.PolylineState
-import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import kotlinx.coroutines.runBlocking
 
 /**
  * 帯の中の重なり順は zIndex で決まり、足した順に左右されないこと。
@@ -97,7 +97,9 @@ class ArcGISGraphicsZIndexTest {
             val renderer = ArcGISCircleOverlayRenderer(overlay, holder)
             val topState = CircleState(center = GeoPoint(35.0, 139.0), radiusMeters = 1000.0, id = "top", zIndex = 1)
             val top = renderer.createCircle(topState)!!
-            val bottom = renderer.createCircle(CircleState(center = GeoPoint(35.0, 139.01), radiusMeters = 1000.0, id = "bottom"))!!
+            val bottom =
+                renderer
+                    .createCircle(CircleState(center = GeoPoint(35.0, 139.01), radiusMeters = 1000.0, id = "bottom"))!!
             renderer.onPostProcess()
             assertTrue("zIndex=1 added first must draw above the default zIndex", drawsAbove(overlay, top, bottom))
 
@@ -112,16 +114,22 @@ class ArcGISGraphicsZIndexTest {
         runBlocking {
             val overlay = GraphicsOverlay()
             val renderer = ArcGISPolylineOverlayRenderer(overlay, holder)
-            val topState = PolylineState(points = listOf(GeoPoint(35.0, 139.0), GeoPoint(35.1, 139.1)), id = "top", zIndex = 1)
+            val topState =
+                PolylineState(points = listOf(GeoPoint(35.0, 139.0), GeoPoint(35.1, 139.1)), id = "top", zIndex = 1)
             val top = renderer.createPolyline(topState)!!
             val bottom =
                 renderer.createPolyline(
-                    PolylineState(points = listOf(GeoPoint(35.1, 139.0), GeoPoint(35.0, 139.1)), id = "bottom", zIndex = 0),
+                    PolylineState(
+                        points = listOf(GeoPoint(35.1, 139.0), GeoPoint(35.0, 139.1)),
+                        id = "bottom",
+                        zIndex = 0,
+                    ),
                 )!!
             renderer.onPostProcess()
             assertTrue("zIndex=1 added first must draw above zIndex=0", drawsAbove(overlay, top, bottom))
 
-            val lowered = PolylineState(points = listOf(GeoPoint(35.0, 139.0), GeoPoint(35.1, 139.1)), id = "top", zIndex = -1)
+            val lowered =
+                PolylineState(points = listOf(GeoPoint(35.0, 139.0), GeoPoint(35.1, 139.1)), id = "top", zIndex = -1)
             renderer.updatePolylineProperties(top, PolylineEntity(top, lowered), PolylineEntity(top, topState))
             renderer.onPostProcess()
             assertTrue("lowered polyline must draw below", drawsAbove(overlay, bottom, top))

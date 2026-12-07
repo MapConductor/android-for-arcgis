@@ -40,7 +40,9 @@ class WebMercatorTileLevelsTest {
     private fun xyz(level: Int): Pair<Int, Int> {
         val n = 2.0.pow(level)
         val x = floor((lon + 180.0) / 360.0 * n).toInt()
-        val y = floor((1.0 - ln(tan(Math.toRadians(lat)) + 1.0 / kotlin.math.cos(Math.toRadians(lat))) / PI) / 2.0 * n).toInt()
+        val y =
+            floor((1.0 - ln(tan(Math.toRadians(lat)) + 1.0 / kotlin.math.cos(Math.toRadians(lat))) / PI) / 2.0 * n)
+                .toInt()
         return x to y
     }
 
@@ -64,7 +66,10 @@ class WebMercatorTileLevelsTest {
         for (tileSize in listOf(256, 512)) {
             for (level in 0..22) {
                 val footprint = WebMercatorTileLevels.resolution(level, tileSize) * tileSize
-                assertEquals("tileSize $tileSize level $level", circumference / 2.0.pow(level), footprint, footprint * 1e-6)
+                assertEquals(
+                    "tileSize $tileSize level $level", circumference / 2.0.pow(level), footprint,
+                    footprint * 1e-6,
+                )
             }
         }
     }

@@ -63,7 +63,8 @@ class ArcGISGroundImageOverlayRenderer(
             updateLayer(handle.layer, state)
             // GroundImage の帯（ラスターの上）。GraphicsOverlay（ポリゴン等）は常にこの上。
             onLayerList {
-                ArcGISOverlayStacking.add(operationalLayers, handle.layer, ArcGISOverlayStacking.key(OverlayKind.GroundImage))
+                ArcGISOverlayStacking
+                    .add(operationalLayers, handle.layer, ArcGISOverlayStacking.key(OverlayKind.GroundImage))
             }
             handle
         }

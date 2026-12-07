@@ -1,11 +1,8 @@
 package com.mapconductor.arcgis
 
-import com.mapconductor.core.circle.CIRCLE_TILE_LAYER_ID
-import com.mapconductor.core.circle.CircleTiler
-import com.mapconductor.core.circle.circleTileRasterLayerState
 import com.arcgismaps.LoadStatus
-import com.arcgismaps.geometry.SpatialReference
 import com.arcgismaps.geometry.Point
+import com.arcgismaps.geometry.SpatialReference
 import com.arcgismaps.mapping.Viewpoint
 import com.arcgismaps.mapping.ViewpointType
 import com.arcgismaps.mapping.view.GraphicsOverlay
@@ -17,8 +14,11 @@ import com.mapconductor.arcgis.marker.ArcGISMarkerRenderer
 import com.mapconductor.arcgis.polygon.ArcGISPolygonOverlayController
 import com.mapconductor.arcgis.polyline.ArcGISPolylineOverlayController
 import com.mapconductor.arcgis.raster.ArcGISRasterLayerController
+import com.mapconductor.core.circle.CIRCLE_TILE_LAYER_ID
 import com.mapconductor.core.circle.CircleState
+import com.mapconductor.core.circle.CircleTiler
 import com.mapconductor.core.circle.OnCircleEventHandler
+import com.mapconductor.core.circle.circleTileRasterLayerState
 import com.mapconductor.core.controller.BaseMapViewController
 import com.mapconductor.core.features.GeoPoint
 import com.mapconductor.core.features.GeoPointInterface
@@ -28,9 +28,9 @@ import com.mapconductor.core.groundimage.OnGroundImageEventHandler
 import com.mapconductor.core.map.CameraBearing
 import com.mapconductor.core.map.CameraRestriction
 import com.mapconductor.core.map.MapCameraPosition
+import com.mapconductor.core.map.MapGesture
 import com.mapconductor.core.map.MapPaddings
 import com.mapconductor.core.map.MapPaddingsInterface
-import com.mapconductor.core.map.MapGesture
 import com.mapconductor.core.map.MapUISettings
 import com.mapconductor.core.map.MapUISettingsDiagnostics
 import com.mapconductor.core.marker.MarkerEventControllerInterface
@@ -50,8 +50,8 @@ import com.mapconductor.core.polyline.PolylineState
 import com.mapconductor.core.polyline.PolylineTiler
 import com.mapconductor.core.polyline.polylineTileRasterLayerState
 import com.mapconductor.core.projection.Earth
-import com.mapconductor.core.spherical.Spherical
 import com.mapconductor.core.raster.RasterLayerState
+import com.mapconductor.core.spherical.Spherical
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.ln
@@ -109,8 +109,9 @@ class ArcGISMapView2DController(
      * this controller -- with every overlay -- reachable from it. Cancelled in
      * [destroy]; mainCoroutine itself is not, since overlay teardown may still
      * post to it.
+     *
+     * Declared before init {}, which calls setupListeners().
      */
-    // Declared before init {}, which calls setupListeners().
     private val listenerJobs = mutableListOf<Job>()
 
     init {
@@ -441,7 +442,10 @@ class ArcGISMapView2DController(
             defaultCoroutine.launch {
                 val result = map.retryLoad()
                 Log
-                    .d("ArcGISMapView2D", "map reloaded with basemap=${value.getValue()}: ${result.isSuccess} ${result.exceptionOrNull()?.message ?: ""}")
+                    .d(
+                        "ArcGISMapView2D",
+                        "map reloaded with basemap=${value.getValue()}: ${result.isSuccess} ${result.exceptionOrNull()?.message ?: ""}",
+                    )
             }
         }
     }
