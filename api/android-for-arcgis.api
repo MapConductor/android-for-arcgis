@@ -338,7 +338,7 @@ public final class com.mapconductor.arcgis.ArcGISMapViewSaver extends com.mapcon
   public com.mapconductor.core.map.MapViewStateInterface createState(java.lang.String, android.os.Bundle, com.mapconductor.core.map.MapCameraPosition);
   public java.lang.String getStateId(com.mapconductor.core.map.MapViewStateInterface);
 }
-public final class com.mapconductor.arcgis.ArcGISMapViewScope extends com.mapconductor.compose.MapViewScope {
+public final class com.mapconductor.arcgis.ArcGISMapViewScope extends com.mapconductor.core.map.MapViewScope {
   public com.mapconductor.arcgis.ArcGISMapViewScope();
 }
 public final class com.mapconductor.arcgis.ArcGISMapViewState extends com.mapconductor.core.map.MapViewState<com.mapconductor.arcgis.ArcGISDesignTypeInterface> implements com.mapconductor.arcgis.ArcGISMapViewStateInterface {
