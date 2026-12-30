@@ -282,6 +282,7 @@ public interface com.mapconductor.arcgis.ArcGISMapViewControllerInterface extend
 public final class com.mapconductor.arcgis.ArcGISMapViewControllerInterface$DefaultImpls {
   public static void setCameraRestriction(com.mapconductor.arcgis.ArcGISMapViewControllerInterface, com.mapconductor.core.map.CameraRestriction);
   public static void applyUISettings(com.mapconductor.arcgis.ArcGISMapViewControllerInterface, com.mapconductor.core.map.MapUISettings);
+  public static kotlin.jvm.functions.Function0<kotlin.Unit> addMapClickObserver(com.mapconductor.arcgis.ArcGISMapViewControllerInterface, kotlin.jvm.functions.Function1<? super com.mapconductor.core.features.GeoPoint, kotlin.Unit>);
   public static void setMarkerAnimationOverlayHost(com.mapconductor.arcgis.ArcGISMapViewControllerInterface, com.mapconductor.core.marker.MarkerAnimationOverlayHost);
 }
 public final class com.mapconductor.arcgis.ArcGISMapViewControllerInterfaceKt {
